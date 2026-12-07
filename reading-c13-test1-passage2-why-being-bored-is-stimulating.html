@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: Why being bored is stimulating – and useful, too</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    .passage-sub { text-align: center; font-style: italic; font-size: 15px; margin: -12px 0 20px; color: #333; }
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .reading-panel p.bullet { padding-left: 22px; text-indent: -14px; }
+    .notes-box p { margin: 6px 0; line-height: 2.3; }
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .tf-options label b { margin-right: 2px; }
+    .list-box { border: 1px solid #000; padding: 10px 18px; margin: 6px 0 16px; width: fit-content; max-width: 100%; line-height: 1.7; font-size: 15px; }
+    .list-box h3 { text-align: center; font-size: 15px; margin-bottom: 4px; }
+    .list-box .li { display: flex; gap: 12px; }
+    .list-box .li b { min-width: 30px; }
+    .sel-item { margin-bottom: 12px; }
+    .sel-row { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; }
+    .sel-row > b { min-width: 22px; }
+    .sel-row > span { flex: 0 1 auto; }
+    .sel-row select { font: 14px Arial, Helvetica, sans-serif; height: 28px; min-width: 84px; border: 1px solid #767676; background: #fff; padding: 0 4px; cursor: pointer; }
+    .sel-row select:focus { outline: 2px solid #0b57d0; }
+    .sel-row select.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .sel-row select.wrong { border: 2px solid #d4002a; background: #fdecee; }
+    .sel-row select:disabled { color: #000; opacity: 1; }
+    /* ---------- KÉO THẢ HEADING ---------- */
+    .drag-title { font-size: 16px; font-weight: 700; margin: 4px 0 4px; }
+    .drag-hint { font-size: 12px; color: #666; margin-bottom: 10px; }
+    .chip-list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 44px; padding: 4px; border: 1px dashed transparent; }
+    .chip-list.over { border-color: #0b57d0; background: #f3f7ff; }
+    .chip {
+        border: 1px solid #c8c8c8; border-radius: 4px; padding: 6px 10px;
+        font-size: 14px; font-weight: 700; background: #fff; cursor: grab;
+        user-select: none; -webkit-user-select: none; line-height: 1.4;
+    }
+    .chip:hover { border-color: #767676; }
+    .chip:active { cursor: grabbing; }
+    .chip.picked { border-color: #0b57d0; background: #eef4ff; box-shadow: 0 0 0 1px #0b57d0; }
+    .chip-list.locked .chip { cursor: default; }
+    .drop-zone {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 36px; margin: 4px 0 8px; padding: 6px 12px;
+        border: 2px dashed #c8c8c8; border-radius: 4px; background: #fff;
+        font-size: 15px; font-weight: 700; cursor: pointer;
+        user-select: none; -webkit-user-select: none;
+    }
+    body.picking .drop-zone:not(.filled) { border-color: #0b57d0; }
+    .drop-zone.over { border-color: #0b57d0; background: #eef4ff; }
+    .drop-zone.filled { justify-content: flex-start; border-style: solid; border-color: #767676; background: #fafafa; }
+    .drop-zone .dz-text { cursor: grab; }
+    .drop-zone.correct { border: 2px solid #1e8e3e; background: #e9f6ec; cursor: default; }
+    .drop-zone.wrong { border: 2px solid #d4002a; background: #fdecee; cursor: default; }
+    .drop-zone.correct .dz-text, .drop-zone.wrong .dz-text { cursor: default; }
+    .list-tbl td{padding:4px 8px;vertical-align:top}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 2</strong><br>Read the text and answer questions 14–26.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+<h1>Why being bored is stimulating – and useful, too</h1>
+<div class="passage-sub">This most common of emotions is turning out to be more interesting than we thought</div>
+<p><span class="para-letter">A</span>We all know how it feels — it's impossible to keep your mind on anything, time stretches out, and all the things you could do seem equally unlikely to make you feel better. But defining boredom so that it can be studied in the lab has proved difficult. For a start, it can include a lot of other mental states, such as frustration, apathy, depression and indifference. There isn't even agreement over whether boredom is always a low-energy, flat kind of emotion or whether feeling agitated and restless counts as boredom, too. In his book, <i>Boredom: A Lively History</i>, Peter Toohey at the University of Calgary, Canada, compares it to disgust - an emotion that motivates us to stay away from certain situations. ‘If disgust protects humans from infection, boredom may protect them from “infectious” social situations,’ he suggests.</p>
+<p><span class="para-letter">B</span>By asking people about their experiences of boredom, Thomas Goetz and his team at the University of Konstanz in Germany have recently identified five distinct types: indifferent, calibrating, searching, reactant and apathetic. These can be plotted on two axes — one running left to right, which measures low to high arousal, and the other from top to bottom, which measures how positive or negative the feeling is. Intriguingly, Goetz has found that while people experience all kinds of boredom, they tend to specialise in one. Of the five types, the most damaging is ‘reactant’ boredom with its explosive combination of high arousal and negative emotion. The most useful is what Goetz calls ‘indifferent’ boredom: someone isn't engaged in anything satisfying but still feels relaxed and calm. However, it remains to be seen whether there are any character traits that predict the kind of boredom each of us might be prone to.</p>
+<p><span class="para-letter">C</span>Psychologist Sandi Mann at the University of Central Lancashire, UK, goes further. ‘All emotions are there for a reason, including boredom,’ she says. Mann has found that being bored makes us more creative. ‘We're all afraid of being bored but in actual fact it can lead to all kinds of amazing things,’ she says. In experiments published last year, Mann found that people who had been made to feel bored by copying numbers out of the phone book for 15 minutes came up with more creative ideas about how to use a polystyrene cup than a control group. Mann concluded that a passive, boring activity is best for creativity because it allows the mind to wander. In fact, she goes so far as to suggest that we should seek out more boredom in our lives.</p>
+<p><span class="para-letter">D</span>Psychologist John Eastwood at York University in Toronto, Canada, isn't convinced. ‘If you are in a state of mind-wandering you are not bored,’ he says. ‘In my view, by definition boredom is an undesirable state.’ That doesn’t necessarily mean that it isn’t adaptive, he adds. ‘Pain is adaptive — if we didn’t have physical pain, bad things would happen to us. Does that mean that we should actively cause pain? No. But even if boredom has evolved to help us survive, it can still be toxic if allowed to fester.’ For Eastwood, the central feature of boredom is a failure to put our ‘attention system’ into gear. This causes an inability to focus on anything, which makes time seem to go painfully slowly. What's more, your efforts to improve the situation can end up making you feel worse. ‘People try to connect with the world and if they are not successful there's that frustration and irritability,’ he says. Perhaps most worryingly, says Eastwood, repeatedly failing to engage attention can lead to a state where we don’t know what to do any more, and no longer care.</p>
+<p><span class="para-letter">E</span>Eastwood's team is now trying to explore why the attention system fails. It's early days but they think that at least some of it comes down to personality. Boredom proneness has been linked with a variety of traits. People who are motivated by pleasure seem to suffer particularly badly. Other personality traits, such as curiosity, are associated with a high boredom threshold. More evidence that boredom has detrimental effects comes from studies of people who are more or less prone to boredom. It seems those who bore easily face poorer prospects in education, their career and even life in general. But of course, boredom itself cannot kill - it’s the things we do to deal with it that may put us in danger. What can we do to alleviate it before it comes to that? Goetz's group has one suggestion. Working with teenagers, they found that those who ‘approach’ a boring situation — in other words, see that it's boring and get stuck in anyway — report less boredom than those who try to avoid it by using snacks, TV or social media for distraction.</p>
+<p><span class="para-letter">F</span>Psychologist Francoise Wemelsfelder speculates that our over-connected lifestyles might even be a new source of boredom. ‘In modern human society there is a lot of overstimulation but still a lot of problems finding meaning,’ she says. So instead of seeking yet more mental stimulation, perhaps we should leave our phones alone, and use boredom to motivate us to engage with the world in a more meaningful way.</p>
+</section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 2</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    const HEADINGS = {
+        i: `The productive outcomes that may result from boredom`,
+        ii: `What teachers can do to prevent boredom`,
+        iii: `A new explanation and a new cure for boredom`,
+        iv: `Problems with a scientific approach to boredom`,
+        v: `A potential danger arising from boredom`,
+        vi: `Creating a system of classification for feelings of boredom`,
+        vii: `Age groups most affected by boredom`,
+        viii: `Identifying those most affected by boredom`
+    };
+    const IDEAS = {
+        A: `The way we live today may encourage boredom.`,
+        B: `One sort of boredom is worse than all the others.`,
+        C: `Levels of boredom may fall in the future.`,
+        D: `Trying to cope with boredom can increase its negative effects.`,
+        E: `Boredom may encourage us to avoid an unpleasant experience.`
+    };
+    const TEST = {
+        part: 2,
+        answers: {
+            14: `iv`, 15: `vi`, 16: `i`, 17: `v`, 18: `viii`, 19: `iii`,
+            20: `E`, 21: `B`, 22: `D`, 23: `A`,
+            24: [`focus`], 25: [`pleasure`], 26: [`curiosity`]
+        },
+        blocks: [
+            {
+                type: 'drag', title: `Questions 14–19`, options: Object.keys(HEADINGS), labels: HEADINGS,
+                instr: `<p>Reading Passage 2 has six paragraphs, <b>A–F</b>.</p><p>Choose the correct heading for each paragraph from the list of headings below.</p><p>Move the correct heading into each gap 14–19 in the passage.</p>`,
+                items: 'ABCDEF'.split('').map((L, i) => ({ n: 14 + i, para: L, text: `Paragraph ${L}` }))
+            },
+            {
+                type: 'select', title: `Questions 20–23`, options: Object.keys(IDEAS), labels: IDEAS,
+                instr: `<p>Look at the following people (Questions 20–23) and the list of ideas below.</p><p>Match each person with the correct idea, <b>A–E</b>.</p><p>Write the correct letter, <b>A–E</b>, in boxes 20–23 on your answer sheet.</p>`,
+                listHtml: `<h3>List of Ideas</h3><table class="list-tbl">${Object.entries(IDEAS).map(([k, v]) => `<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join('')}</table>`,
+                items: [
+                    { n: 20, text: `Peter Toohey` },
+                    { n: 21, text: `Thomas Goetz` },
+                    { n: 22, text: `John Eastwood` },
+                    { n: 23, text: `Francoise Wemelsfelder` }
+                ]
+            },
+            {
+                type: 'notes', title: `Questions 24–26`, gaps: [24, 25, 26],
+                instr: `<p>Complete the summary below.</p><p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p><p>Write your answers in boxes 24–26 on your answer sheet.</p>`,
+                html: `<h3 style="text-align:center;margin-bottom:8px">Responses to boredom</h3>
+                    <p style="line-height:2.2">For John Eastwood, the central feature of boredom is that people cannot {{24}}, due to a failure in what he calls the 'attention system', and as a result they become frustrated and irritable. His team suggests that those for whom {{25}} is an important aim in life may have problems in coping with boredom, whereas those who have the characteristic of {{26}} can generally cope with it.</p>`
+            }
+        ],
+        exp: {
+            14: {
+                kw: `<b>problems</b> with a <b>scientific approach</b>`, loc: `Đoạn A, câu 2–4`,
+                quote: `But <b>defining boredom so that it can be studied in the lab has proved difficult</b>. For a start, it can include a lot of other mental states... <b>There isn't even agreement</b> over whether boredom is always a low-energy, flat kind of emotion...`,
+                vi: `Đoạn A nói về khó khăn khi định nghĩa sự buồn chán để nghiên cứu trong phòng thí nghiệm. "scientific approach" = "studied in the lab", "problems" = "has proved difficult", "isn't even agreement". Đáp án: <b>${HEADINGS.iv}</b>.`,
+                tip: `Ý của Toohey cuối đoạn (buồn chán giúp ta tránh tình huống "lây nhiễm") chỉ là một ví dụ phụ. Ý chính của đoạn là sự khó khăn khi định nghĩa.`
+            },
+            15: {
+                kw: `<b>system of classification</b> for feelings of boredom`, loc: `Đoạn B, câu 1–2`,
+                quote: `...Thomas Goetz and his team... have recently <b>identified five distinct types</b>: indifferent, calibrating, searching, reactant and apathetic. These can be <b>plotted on two axes</b>...`,
+                vi: `Goetz chia sự buồn chán thành 5 loại và xếp chúng trên hai trục, tức là xây dựng một hệ thống phân loại. Đáp án: <b>${HEADINGS.vi}</b>.`,
+                tip: `Heading "${HEADINGS.viii}" là bẫy: câu cuối đoạn B nói vẫn <b>chưa biết</b> đặc điểm tính cách nào dự đoán được loại buồn chán ("it remains to be seen"), tức là chưa xác định được ai dễ bị ảnh hưởng nhất.`
+            },
+            16: {
+                kw: `<b>productive outcomes</b> that may result from boredom`, loc: `Đoạn C`,
+                quote: `Mann has found that <b>being bored makes us more creative</b>. 'We're all afraid of being bored but in actual fact <b>it can lead to all kinds of amazing things</b>'... people who had been made to feel bored... came up with <b>more creative ideas</b>...`,
+                vi: `"productive outcomes" = "more creative", "amazing things", "more creative ideas". Đáp án: <b>${HEADINGS.i}</b>.`,
+                tip: ``
+            },
+            17: {
+                kw: `a <b>potential danger</b> arising from boredom`, loc: `Đoạn D`,
+                quote: `...even if boredom has evolved to help us survive, <b>it can still be toxic if allowed to fester</b>... Perhaps <b>most worryingly</b>, says Eastwood, repeatedly failing to engage attention can lead to a state where we don't know what to do any more, and <b>no longer care</b>.`,
+                vi: `Eastwood cảnh báo sự buồn chán có thể trở nên "toxic" (độc hại) và dẫn tới trạng thái không còn quan tâm điều gì. "potential danger" = "toxic", "most worryingly". Đáp án: <b>${HEADINGS.v}</b>.`,
+                tip: `Lưu ý: trong file gốc, chữ D ở đầu đoạn bị thiếu. Đây là đoạn bắt đầu bằng "Psychologist John Eastwood".`
+            },
+            18: {
+                kw: `<b>identifying those most affected</b>`, loc: `Đoạn E, câu 1–6`,
+                quote: `...they think that at least some of it <b>comes down to personality</b>. Boredom proneness has been linked with a variety of traits. <b>People who are motivated by pleasure seem to suffer particularly badly</b>... those who bore easily face poorer prospects in education, their career and even life in general.`,
+                vi: `Nhóm của Eastwood tìm hiểu kiểu người nào dễ buồn chán nhất: người sống vì niềm vui chịu ảnh hưởng nặng, người tò mò thì ít bị. Đáp án: <b>${HEADINGS.viii}</b>.`,
+                tip: `Heading "${HEADINGS.vii}" là bẫy: đoạn E có nhắc "teenagers", nhưng đó chỉ là nhóm được nghiên cứu, không phải so sánh các nhóm tuổi.`
+            },
+            19: {
+                kw: `a <b>new explanation</b> and a <b>new cure</b>`, loc: `Đoạn F`,
+                quote: `Psychologist Francoise Wemelsfelder speculates that our over-connected lifestyles might even be <b>a new source of boredom</b>... So instead of seeking yet more mental stimulation, <b>perhaps we should leave our phones alone</b>, and use boredom to motivate us...`,
+                vi: `"new explanation" = "a new source of boredom" (lối sống quá kết nối), "new cure" = "leave our phones alone" và dùng sự buồn chán làm động lực. Đáp án: <b>${HEADINGS.iii}</b>.`,
+                tip: ``
+            },
+            20: {
+                kw: `<b>Peter Toohey</b>`, loc: `Đoạn A, hai câu cuối`,
+                quote: `...Peter Toohey... compares it to disgust - an emotion that <b>motivates us to stay away from certain situations</b>. 'If disgust protects humans from infection, boredom may protect them from "infectious" social situations'...`,
+                vi: `"avoid an unpleasant experience" = "stay away from certain situations", "protect them from 'infectious' social situations". Đáp án: <b>E</b>.`,
+                tip: ``
+            },
+            21: {
+                kw: `<b>Thomas Goetz</b>`, loc: `Đoạn B, câu 4`,
+                quote: `Of the five types, <b>the most damaging is 'reactant' boredom</b> with its explosive combination of high arousal and negative emotion.`,
+                vi: `"One sort of boredom is worse than all the others" = "the most damaging is 'reactant' boredom". Đáp án: <b>B</b>.`,
+                tip: `Nhóm của Goetz cũng xuất hiện ở đoạn E (thanh thiếu niên "approach" tình huống chán), nhưng ý đó không khớp với phương án nào.`
+            },
+            22: {
+                kw: `<b>John Eastwood</b>`, loc: `Đoạn D, câu 7–8`,
+                quote: `What's more, <b>your efforts to improve the situation can end up making you feel worse</b>. 'People try to connect with the world and if they are not successful there's that frustration and irritability'...`,
+                vi: `"Trying to cope with boredom" = "your efforts to improve the situation", "increase its negative effects" = "making you feel worse". Đáp án: <b>D</b>.`,
+                tip: ``
+            },
+            23: {
+                kw: `<b>Francoise Wemelsfelder</b>`, loc: `Đoạn F, câu 1`,
+                quote: `...speculates that <b>our over-connected lifestyles</b> might even be <b>a new source of boredom</b>.`,
+                vi: `"The way we live today" = "our over-connected lifestyles", "encourage boredom" = "a new source of boredom". Đáp án: <b>A</b>.`,
+                tip: `Phương án C (mức độ buồn chán có thể giảm trong tương lai) không ứng với ai trong bài.`
+            },
+            24: {
+                kw: `people <b>cannot</b> ... failure in the <b>'attention system'</b>`, loc: `Đoạn D, câu 6–7`,
+                quote: `For Eastwood, the central feature of boredom is a failure to put our 'attention system' into gear. This causes <b>an inability to focus on anything</b>...`,
+                vi: `"cannot ___" = "an inability to ___". Sau "cannot" cần một động từ. Đáp án: <b>focus</b>.`,
+                tip: ``
+            },
+            25: {
+                kw: `those for whom ___ is an <b>important aim</b> ... <b>problems</b> in coping`, loc: `Đoạn E, câu 4`,
+                quote: `<b>People who are motivated by pleasure</b> seem to suffer particularly badly.`,
+                vi: `"an important aim in life" = "motivated by", "have problems in coping with boredom" = "suffer particularly badly". Đáp án: <b>pleasure</b>.`,
+                tip: ``
+            },
+            26: {
+                kw: `the <b>characteristic</b> of ___ can generally <b>cope</b>`, loc: `Đoạn E, câu 5`,
+                quote: `Other personality traits, such as <b>curiosity</b>, are associated with <b>a high boredom threshold</b>.`,
+                vi: `"characteristic" = "personality traits", "can generally cope" = "a high boredom threshold" (ngưỡng chịu đựng buồn chán cao). Đáp án: <b>curiosity</b>.`,
+                tip: ``
+            }
+        }
+    };
+
+    // ================== ENGINE ==================
+    const NUMS = [];
+    const blockOf = {};
+    TEST.blocks.forEach(b => {
+        const ns = b.type === 'notes' ? b.gaps : b.items.map(i => i.n);
+        ns.forEach(n => { NUMS.push(n); blockOf[n] = b; });
+    });
+    NUMS.sort((a, b) => a - b);
+    const TOTAL = NUMS.length;
+
+    const emptyUser = () => { const u = {}; NUMS.forEach(n => u[n] = ""); return u; };
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => blockOf[n].type === 'notes';
+    const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function isCorrect(n) {
+        const v = user[n];
+        if (!v) return false;
+        const a = TEST.answers[n];
+        return Array.isArray(a) ? a.map(norm).includes(norm(v)) : v === a;
+    }
+    function label(n, v) {
+        const b = blockOf[n];
+        if (!v) return '(bỏ trống)';
+        if (b.type === 'drag') return b.labels[v];
+        return b.labels && b.labels[v] ? `${esc(v)} (${b.labels[v]})` : esc(v);
+    }
+    const correctVal = n => Array.isArray(TEST.answers[n]) ? TEST.answers[n][0] : TEST.answers[n];
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user[n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = TEST.exp[n], ok = isCorrect(n);
+        let h = `<div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${label(n, user[n])}</u> | Đáp án: <u>${label(n, correctVal(n))}</u></div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        h += `<p><b>📍 Vị trí:</b> ${e.loc}</p><div class="quote">${e.quote}</div><p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${L === correctVal(n) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function renderBlock(b) {
+        const dis = submitted ? 'disabled' : '';
+        let h = `<div class="q-block"><h2>${b.title}</h2><div class="q-instr">${b.instr}</div>`;
+        if (b.type === 'radio') {
+            if (b.prompt) h += `<div class="mc-question">${b.prompt}</div>`;
+            for (const it of b.items) {
+                const opts = it.options || b.options;
+                h += `<div class="tf-item" id="q-${it.n}">
+                    <div class="tf-stmt"><b>${it.n}</b>${it.text}</div>
+                    <div class="tf-options">
+                        ${opts.map(o => `<label data-val="${o.v}"><input type="radio" name="q${it.n}" value="${o.v}" ${user[it.n] === o.v ? 'checked' : ''} ${dis}> ${o.label}</label>`).join('')}
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        } else if (b.type === 'notes') {
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => `<span id="q-${n}">${gap(+n)}</span>`)}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'drag') {
+            h += `<div class="drag-panel">
+                    <h3 class="drag-title">List of Headings</h3>
+                    <div class="chip-list" id="chipList"></div>
+                </div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.items[0].n}–${b.items[b.items.length - 1].n}</div>`;
+            h += b.items.map(it => `<div class="exp" id="exp-${it.n}"></div>`).join('');
+        } else if (b.type === 'select') {
+            if (b.listHtml) h += `<div class="list-box">${b.listHtml}</div>`;
+            for (const it of b.items) {
+                h += `<div class="sel-item" id="q-${it.n}">
+                    <div class="sel-row"><b>${it.n}</b><span>${it.text}</span>
+                        <select id="sel-${it.n}" aria-label="Question ${it.n}" ${dis}>
+                            <option value=""></option>
+                            ${b.options.map(o => `<option value="${o}" ${user[it.n] === o ? 'selected' : ''}>${o}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        }
+        return h + `</div>`;
+    }
+
+    function renderQuiz() {
+        document.getElementById('quiz-container').innerHTML =
+            TEST.blocks.map(renderBlock).join('') +
+            `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${submitted ? 'disabled' : ''}>Nộp bài và xem giải thích</button>`;
+
+        NUMS.forEach(n => {
+            const b = blockOf[n];
+            if (b.type === 'drag') return;
+            if (b.type === 'notes') {
+                document.getElementById(`inp-${n}`).addEventListener('input', e => { user[n] = e.target.value.trim(); updateNav(); });
+            } else if (b.type === 'select') {
+                document.getElementById(`sel-${n}`).addEventListener('change', e => { user[n] = e.target.value; updateNav(); });
+            } else {
+                document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                    if (e.target.checked) user[n] = e.target.value;
+                    updateNav();
+                }));
+            }
+        });
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        renderDrag();
+        updateNav();
+    }
+
+    // ================== KÉO THẢ HEADING ==================
+    const DRAG = TEST.blocks.find(b => b.type === 'drag');
+    let picked = null;
+
+    function renderDrag() {
+        if (!DRAG) return;
+        const used = new Set(DRAG.items.map(it => user[it.n]).filter(Boolean));
+        const list = document.getElementById('chipList');
+        list.innerHTML = DRAG.options.filter(o => !used.has(o)).map(o =>
+            `<div class="chip${picked === o ? ' picked' : ''}" draggable="${!submitted}" data-v="${o}">${DRAG.labels[o]}</div>`).join('');
+        list.classList.toggle('locked', submitted);
+        document.body.classList.toggle('picking', !!picked);
+        DRAG.items.forEach(it => {
+            let z = document.getElementById(`q-${it.n}`);
+            if (!z) {
+                const p = [...document.querySelectorAll('.reading-panel p')].find(p => p.querySelector('.para-letter')?.textContent.trim() === it.para);
+                z = document.createElement('div');
+                z.className = 'drop-zone';
+                z.id = `q-${it.n}`;
+                z.dataset.n = it.n;
+                p.parentNode.insertBefore(z, p);
+            }
+            const v = user[it.n];
+            z.classList.toggle('filled', !!v);
+            z.innerHTML = v
+                ? `<span class="dz-num">${it.n}</span><span class="dz-text" draggable="${!submitted}" data-v="${v}">${DRAG.labels[v]}</span>`
+                : `<span class="dz-num">${it.n}</span>`;
+            if (!submitted) z.classList.remove('correct', 'wrong');
+        });
+    }
+
+    function placeHeading(v, n, from) {
+        if (submitted) return;
+        const prev = user[n];
+        DRAG.items.forEach(it => { if (user[it.n] === v) user[it.n] = ''; });
+        if (from && prev && from !== n) user[from] = prev;   // đổi chỗ hai heading
+        user[n] = v;
+        picked = null;
+        renderDrag();
+        updateNav();
+    }
+    function removeHeading(n) {
+        if (submitted) return;
+        user[n] = '';
+        renderDrag();
+        updateNav();
+    }
+
+    if (DRAG) {
+        document.addEventListener('dragstart', e => {
+            if (submitted) return;
+            const chip = e.target.closest && e.target.closest('.chip');
+            const filled = e.target.closest && e.target.closest('.drop-zone .dz-text');
+            if (!chip && !filled) return;
+            const data = chip ? { v: chip.dataset.v, from: null } : { v: filled.dataset.v, from: +filled.closest('.drop-zone').dataset.n };
+            e.dataTransfer.setData('text/plain', JSON.stringify(data));
+            e.dataTransfer.effectAllowed = 'move';
+        });
+        document.addEventListener('dragover', e => {
+            const t = e.target.closest && (e.target.closest('.drop-zone') || e.target.closest('#chipList'));
+            if (!t || submitted) return;
+            e.preventDefault();
+            document.querySelectorAll('.over').forEach(x => x !== t && x.classList.remove('over'));
+            t.classList.add('over');
+        });
+        document.addEventListener('dragleave', e => {
+            const t = e.target.closest && (e.target.closest('.drop-zone') || e.target.closest('#chipList'));
+            if (t && !t.contains(e.relatedTarget)) t.classList.remove('over');
+        });
+        document.addEventListener('drop', e => {
+            document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+            if (submitted) return;
+            let data;
+            try { data = JSON.parse(e.dataTransfer.getData('text/plain')); } catch (_) { return; }
+            const zone = e.target.closest && e.target.closest('.drop-zone');
+            const list = e.target.closest && e.target.closest('#chipList');
+            if (zone) { e.preventDefault(); placeHeading(data.v, +zone.dataset.n, data.from); }
+            else if (list && data.from) { e.preventDefault(); removeHeading(data.from); }
+        });
+        document.addEventListener('dragend', () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over')));
+        document.addEventListener('click', e => {
+            if (submitted) return;
+            const chip = e.target.closest && e.target.closest('.chip');
+            if (chip) { picked = picked === chip.dataset.v ? null : chip.dataset.v; renderDrag(); return; }
+            const zone = e.target.closest && e.target.closest('.drop-zone');
+            if (zone) {
+                const n = +zone.dataset.n;
+                if (picked) placeHeading(picked, n, null);
+                else if (user[n]) removeHeading(n);
+            }
+        });
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        nav.innerHTML = `<span>Part ${TEST.part}</span>` + NUMS.map(n => `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`).join('');
+        nav.querySelectorAll('.nav-num').forEach(btn => btn.addEventListener('click', () => {
+            const n = +btn.dataset.q;
+            const el = document.getElementById(`q-${n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inp = document.getElementById(`inp-${n}`) || document.getElementById(`sel-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        NUMS.forEach(n => {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (user[n]) b.classList.add('answered');
+        });
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const blanks = NUMS.filter(n => !user[n]).length;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        NUMS.forEach(n => {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            const t = blockOf[n].type;
+            if (t === 'notes') document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'select') document.getElementById(`sel-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'drag') { /* tô màu ô sau khi renderDrag */ }
+            else document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                if (l.dataset.val === correctVal(n)) l.classList.add('is-correct');
+                else if (l.dataset.val === user[n]) l.classList.add('is-wrong');
+            });
+        });
+        picked = null;
+        renderDrag();
+        if (DRAG) DRAG.items.forEach(it => document.getElementById(`q-${it.n}`).classList.add(isCorrect(it.n) ? 'correct' : 'wrong'));
+        document.querySelectorAll('.notes-exp-title').forEach(x => x.classList.add('show'));
+        document.querySelectorAll('.quiz-panel input, .quiz-panel select').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / ${TOTAL}`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/${TOTAL} câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        picked = null;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = `0 / ${TOTAL}`;
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar, .drop-zone, .chip')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style, .drop-zone, .chip'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
